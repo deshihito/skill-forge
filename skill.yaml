@@ -1,0 +1,5 @@
+name: skill_forge
+title: Skill Forge - Build Skills That Generalize
+description: "Design, write and verify a reusable skill so a fresh agent can reproduce the work zero-shot. Use when creating a new skill or revising an existing one. Gates on population coverage, four layer structure, generalization with no case specific branches, and a zero-shot trial by a fresh agent."
+category: "Work and knowledge"
+include_in_prompt: true
