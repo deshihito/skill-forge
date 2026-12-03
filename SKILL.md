@@ -2,11 +2,11 @@
 
 ## Decide what kind of work this is
 
-- Search for an existing skill first with `muse.skill_search` and for a service connector with `muse.connector_search`.
+- Search for an existing skill first in the skill catalogue of your environment, and for an existing service integration in its tool or connector catalogue.
 
-- Improve the closest existing skill when one already covers the task, and write a connector doc instead when the lesson is how to operate one service.
+- Improve the closest existing skill when one already covers the task, and write an integration guide instead when the lesson is how to operate one service.
 
-- Start a new skill only when no existing skill or connector covers the method, and name the gap in one line before writing.
+- Start a new skill only when no existing skill or integration covers the method, and name the gap in one line before writing.
 
 - Ask the user one question at a time about purpose, success examples and failure examples when any of them is still undecided.
 
@@ -72,19 +72,19 @@
 
 - Write `skill.yaml` beside it with a snake_case name that matches the folder, a plain title, a one sentence description and an existing category.
 
-- Pick that category from the categories already used by neighbouring skills, and verify it by reading the `category` field of nearby `skill.yaml` files with `muse.exec` before writing it.
+- Pick that category from the categories already used by neighbouring skills, and verify it by reading the `category` field of nearby `skill.yaml` files before writing it.
 
 - Keep secrets, tokens and passwords out of every skill file, and keep task logs and personal facts out as well because they belong in memory and records.
 
-- Run `python3 ~/workspace/custom-skills/skill-forge/scripts/check_skill.py <skill folder>` and fix every error it reports before calling the skill done.
+- Run `python3 scripts/check_skill.py <skill folder>` from this skill's folder and fix every error it reports before calling the skill done.
 
-- Confirm the finished skill is found by `muse.skill_search` for the words a user would actually use for the task.
+- Confirm the finished skill is discoverable for the words a user would actually use for the task, using the skill search of your environment when it has one.
 
-## Available connectors
+## Finding more capabilities
 
-- Use `muse.connector_search` to find other connectors and `muse.skill_search` to find related skills.
+- Search the skill and tool catalogues of your environment for related skills and existing service integrations before building anything new.
 
-- If nothing here fits, look on the web for a maintained API or MCP server and set it up with [Custom Connectors and MCPs](/opt/muse/skills/custom-connector-setup/SKILL.md), or build a custom connector.
+- If nothing there fits, look on the web for a maintained API or MCP server for the service, and write the integration as its own guide instead of folding it into a skill.
 
 ## Alternatives for better results
 

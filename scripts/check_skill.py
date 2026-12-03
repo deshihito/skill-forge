@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Deterministic checker for a Muse skill folder.
+"""Deterministic checker for an agent skill folder.
 
 Usage:
   python3 check_skill.py <skill_folder> [--banned-names <file>]
@@ -8,7 +8,9 @@ Checks, with no judgment involved:
   - SKILL.md and skill.yaml exist
   - skill.yaml parses, its name matches the folder name, and its
     description is at most 1024 characters
-  - SKILL.md is at most 500 lines and has an Available connectors section
+  - SKILL.md is at most 500 lines and has a section that tells the reader
+    how to find more capabilities (a Finding more capabilities section,
+    or an Available connectors section kept for compatibility)
   - every references/<file> linked from SKILL.md exists on disk
   - no secret shaped value appears in any text file in the folder
   - no banned instance name appears outside an example section when a
@@ -90,8 +92,8 @@ def main(argv):
     lines = body.splitlines()
     if len(lines) > 500:
         errors.append(f"SKILL.md is {len(lines)} lines, over 500")
-    if "## Available connectors" not in body:
-        errors.append("SKILL.md has no Available connectors section")
+    if "## Finding more capabilities" not in body and "## Available connectors" not in body:
+        errors.append("SKILL.md has no Finding more capabilities section")
 
     for ref in sorted(set(re.findall(r"references/([A-Za-z0-9._-]+\.md)", body))):
         if not (folder / "references" / ref).is_file():
