@@ -7,6 +7,7 @@ All notable changes to this project are documented here. The format follows [Kee
 ### Added
 
 - MIT license.
+- Logo (`assets/logo.svg`, `assets/icon.png`) and README badges.
 - English README, with the original Japanese text kept as `README.ja.md`.
 - `CONTRIBUTING.md`, issue and pull request templates.
 - `examples/minimal-skill/`, the smallest skill that passes the checker.
