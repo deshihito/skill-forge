@@ -1,0 +1,17 @@
+name: Feature request
+description: A gate, check, or reference this skill is missing
+title: "[feature] "
+labels: [enhancement]
+body:
+  - type: textarea
+    id: population
+    attributes:
+      label: Population member not covered
+      description: The target, input kind, operation, or exception the current gates do not cover. Rules must be stated against a type, not one named instance.
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed change
+      description: Where it belongs (definition, procedure, tool, or verification layer) and how a zero-shot trial would show it works.

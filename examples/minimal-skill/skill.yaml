@@ -1,0 +1,5 @@
+name: minimal_skill
+title: Minimal Skill - Sort Items by Type
+description: "Sort records into groups by their type field, with unknown types reported instead of dropped. Use as the smallest working example of the skill layout."
+category: "Work and knowledge"
+include_in_prompt: false

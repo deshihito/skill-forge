@@ -49,7 +49,11 @@ def main(argv):
     folder = Path(argv[1]).expanduser().resolve()
     banned_file = None
     if "--banned-names" in argv:
-        banned_file = Path(argv[argv.index("--banned-names") + 1]).expanduser()
+        index = argv.index("--banned-names")
+        if index + 1 >= len(argv):
+            print("usage: check_skill.py <skill_folder> [--banned-names <file>]")
+            return 2
+        banned_file = Path(argv[index + 1]).expanduser()
     elif (folder / "banned-names.txt").is_file():
         banned_file = folder / "banned-names.txt"
 
@@ -57,6 +61,8 @@ def main(argv):
     if not folder.is_dir():
         print(f"ERROR folder not found: {folder}")
         return 1
+    if banned_file is not None and not banned_file.is_file():
+        errors.append(f"banned names file not found: {banned_file}")
 
     skill_md = folder / "SKILL.md"
     skill_yaml = folder / "skill.yaml"
@@ -99,7 +105,12 @@ def main(argv):
         if not (folder / "references" / ref).is_file():
             errors.append(f"linked reference missing: references/{ref}")
 
-    text_files = [p for p in folder.rglob("*") if p.is_file() and p.suffix in (".md", ".yaml", ".yml", ".txt")]
+    text_files = [
+        p for p in folder.rglob("*")
+        if p.is_file()
+        and ".git" not in p.relative_to(folder).parts
+        and p.suffix in (".md", ".yaml", ".yml", ".txt", ".py", ".sh", ".json", ".toml")
+    ]
     for path in text_files:
         text = path.read_text(encoding="utf-8", errors="ignore")
         for pattern in SECRET_PATTERNS:
