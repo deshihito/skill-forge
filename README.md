@@ -46,4 +46,4 @@ See [CONTRIBUTING.md](CONTRIBUTING.md) for how changes are reviewed, and [CHANGE
 
 ## License
 
-Not yet decided. Until a license file lands in this repository, all rights are reserved; please open an issue if you want to reuse this skill.
+[MIT](LICENSE)

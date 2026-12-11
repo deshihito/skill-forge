@@ -33,4 +33,4 @@ python3 -m unittest discover -s tests
 
 ## ライセンス
 
-未定。ライセンスファイルが入るまでは all rights reserved。再利用したい場合は issue を立ててください。
+[MIT](LICENSE)
