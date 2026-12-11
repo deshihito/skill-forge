@@ -1,24 +1,49 @@
 # skill-forge
 
-再利用可能なスキルを設計・執筆・検証し、素のエージェントがゼロショットで再現できる水準に仕上げるためのエージェントスキル。
+An agent skill for designing, writing, and verifying reusable skills, so that a fresh agent with no other context can reproduce the work zero-shot.
 
-## ゲート
+[日本語](README.ja.md)
 
-1. **母集団とカバレッジ** — 対象・入力・操作・例外を先に全件列挙し、カバレッジ表で各セルを「対応」か「対象外（理由付き）」にする
-2. **4層構造** — 定義 / 手順 / ツール / 検証 を分離する
-3. **汎化** — 規則は種別・スキーマ・フィールドで書き、個別ケースの分岐を持たない。未見の母集団メンバーは同じスキーマで処理できるか、検出して大きく失敗する
-4. **ゼロショット試行** — 素のエージェントにスキルだけで作業させ、欠陥を記録して直す
+## Why
 
-## 構成
+A skill written from one worked example tends to break on the next case: a population member nobody listed, a rule tied to one named instance, a meaning buried in procedure prose. skill-forge treats those as defects to catch before the skill ships, not surprises to find in use.
 
-- `SKILL.md` — 本体
-- `references/` — coverage / structure / generalization / zero-shot / templates
-- `scripts/check_skill.py` — 決定論チェッカー（構成、skill.yaml との整合、文字数、参照リンク、秘密情報と禁止固有名詞の走査）
+## The four gates
 
-## 使い方
+1. **Population and coverage** — enumerate every target, input kind, operation, and exception first; mark each coverage-table cell as covered, or out of scope with a reason.
+2. **Four-layer structure** — separate definition, procedure, tool, and verification, so no meaning hides inside procedure prose and every mechanical step becomes a deterministic script.
+3. **Generalization** — write rules against types, schemas, and fields, never against a single named instance; decide in advance what happens when a new population member appears.
+4. **Zero-shot trial** — hand only the finished skill to a fresh agent, run known, unseen, and edge cases, and count every stall or guess as a defect in the skill.
 
-スキルとして読み込ませ、新規スキルの作成や既存スキルの改修時に従う。チェッカーは単体でも使える：
+## Layout
+
+- `SKILL.md` — the skill itself; start here
+- `skill.yaml` — name, title, description, and category metadata
+- `references/` — coverage, structure, generalization, zero-shot, and templates
+- `scripts/check_skill.py` — deterministic checker: file layout, `skill.yaml` consistency, description and body length, reference links, secret-shaped values, and banned instance names
+- `examples/minimal-skill/` — the smallest skill that passes the checker
+- `tests/` — tests for the checker
+
+## Usage
+
+Load the skill into your agent environment and follow it when creating a new skill or revising an existing one. The checker also works on its own, with no dependencies beyond Python 3:
 
 ```
 python3 scripts/check_skill.py <skill-folder>
+python3 scripts/check_skill.py examples/minimal-skill
 ```
+
+To scan for instance names that leaked into rules, put one name per line in `banned-names.txt` inside the target skill folder, or pass `--banned-names <file>`. Names inside an example section are allowed.
+
+## Development
+
+```
+python3 -m unittest discover -s tests
+python3 scripts/check_skill.py .
+```
+
+See [CONTRIBUTING.md](CONTRIBUTING.md) for how changes are reviewed, and [CHANGELOG.md](CHANGELOG.md) for release notes.
+
+## License
+
+Not yet decided. Until a license file lands in this repository, all rights are reserved; please open an issue if you want to reuse this skill.

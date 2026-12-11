@@ -1,0 +1,34 @@
+name: Skill defect
+description: A zero-shot trial stalled, guessed, or asked for missing context
+title: "[defect] "
+labels: [defect]
+body:
+  - type: textarea
+    id: task
+    attributes:
+      label: Trial task
+      description: The exact task given to the fresh agent, with only this skill as context.
+    validations:
+      required: true
+  - type: dropdown
+    id: cell
+    attributes:
+      label: Trial cell
+      options:
+        - known case
+        - unseen case
+        - edge case
+    validations:
+      required: true
+  - type: textarea
+    id: stall
+    attributes:
+      label: Where it stalled
+      description: The exact point where the agent stalled, guessed, or asked for missing context, and what it produced instead.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What the skill should have said
+      description: The rule, definition, or reference that would have prevented the stall, if you know it.
