@@ -1,4 +1,16 @@
+<p align="center">
+  <img src="assets/logo.svg" alt="skill-forge logo" width="160">
+</p>
+
 # skill-forge
+
+<p align="center">
+  <a href="LICENSE"><img alt="License: MIT" src="https://img.shields.io/badge/license-MIT-ff8a1e?style=flat-square"></a>
+  <a href="https://github.com/deshihito/skill-forge/stargazers"><img alt="GitHub stars" src="https://img.shields.io/github/stars/deshihito/skill-forge?style=flat-square&color=ff8a1e"></a>
+  <img alt="Last commit" src="https://img.shields.io/github/last-commit/deshihito/skill-forge?style=flat-square&color=2c323e">
+  <img alt="4 gates" src="https://img.shields.io/badge/gates-4-2c323e?style=flat-square">
+  <a href="CONTRIBUTING.md"><img alt="PRs welcome" src="https://img.shields.io/badge/PRs-welcome-ff8a1e?style=flat-square"></a>
+</p>
 
 An agent skill for designing, writing, and verifying reusable skills, so that a fresh agent with no other context can reproduce the work zero-shot.
 

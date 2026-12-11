@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" role="img" aria-label="skill-forge logo">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#1e222b"/>
+      <stop offset="1" stop-color="#0f1116"/>
+    </linearGradient>
+    <linearGradient id="steel" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#eef1f6"/>
+      <stop offset="0.45" stop-color="#c3ccd8"/>
+      <stop offset="1" stop-color="#8d99aa"/>
+    </linearGradient>
+    <linearGradient id="flame" x1="0" y1="1" x2="0" y2="0">
+      <stop offset="0" stop-color="#ff5a00"/>
+      <stop offset="0.55" stop-color="#ff8a1e"/>
+      <stop offset="1" stop-color="#ffb02e"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#ff8a1e" stop-opacity="0.55"/>
+      <stop offset="1" stop-color="#ff8a1e" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <rect x="32" y="32" width="960" height="960" rx="216" fill="url(#bg)"/>
+  <rect x="32" y="32" width="960" height="960" rx="216" fill="none" stroke="#2c323e" stroke-width="4"/>
+
+  <!-- heat glow on the anvil face -->
+  <ellipse cx="560" cy="438" rx="300" ry="86" fill="url(#glow)"/>
+
+  <!-- anvil -->
+  <path fill="url(#steel)" d="M168 478 L336 418 L812 418 L812 486 L742 540 L648 572 L668 712 L806 712 L806 796 L302 796 L302 712 L442 712 L462 572 L356 532 Z"/>
+  <rect x="336" y="418" width="476" height="20" fill="#ffffff" opacity="0.55"/>
+  <rect x="302" y="764" width="504" height="32" fill="#5d6878" opacity="0.55"/>
+
+  <!-- flame -->
+  <path fill="url(#flame)" d="M560 128 C612 226 688 282 688 374 C688 446 630 492 560 492 C490 492 432 446 432 374 C432 322 462 282 498 240 C492 292 512 322 540 340 C522 268 528 196 560 128 Z"/>
+  <path fill="#ffd23e" d="M560 286 C592 340 630 372 630 420 C630 462 598 492 560 492 C522 492 490 462 490 420 C490 386 512 362 534 340 C530 368 542 386 556 396 C546 356 548 320 560 286 Z"/>
+  <ellipse cx="560" cy="452" rx="34" ry="40" fill="#fff3c4"/>
+
+  <!-- sparks -->
+  <g fill="#ffb02e">
+    <path d="M330 250 l14 36 36 14 -36 14 -14 36 -14 -36 -36 -14 36 -14 Z"/>
+    <path d="M756 196 l11 28 28 11 -28 11 -11 28 -11 -28 -28 -11 28 -11 Z"/>
+    <path d="M806 356 l9 23 23 9 -23 9 -9 23 -9 -23 -23 -9 23 -9 Z"/>
+    <circle cx="404" cy="150" r="13"/>
+    <circle cx="700" cy="120" r="10"/>
+    <circle cx="282" cy="392" r="10"/>
+  </g>
+</svg>
